@@ -1,12 +1,13 @@
 FROM alpine
 
-RUN apk -U add gcc musl-dev \
+RUN apk -U add gcc musl-dev make \
  && mkdir /data
 
 WORKDIR /data
 
 COPY main.c /data
-RUN gcc -std=c23 -Os -Wall -Wextra -Wpedantic -Wconversion -Warith-conversion -Werror -fdata-sections -ffunction-sections -Wl,--gc-sections -static -o docker_pid1 main.c \
+COPY Makefile /data
+RUN make EXTRA_CFLAGS='-Os -Werror -fdata-sections -ffunction-sections -Wl,--gc-sections -static' docker_pid1 \
  && strip -s docker_pid1
 
 ENTRYPOINT ["/bin/tar", "c"]

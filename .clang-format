@@ -1,5 +1,6 @@
 AllowShortLoopsOnASingleLine: true
-AllowShortIfStatementsOnASingleLine: true
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortFunctionsOnASingleLine: None
 ColumnLimit: 120
 BraceWrapping:
   AfterFunction: false
